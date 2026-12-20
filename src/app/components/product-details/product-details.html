@@ -1,0 +1,96 @@
+@if (productData(); as product) {
+  <main class="min-h-screen bg-slate-50 px-4 py-8 sm:px-6 sm:py-12">
+    <div class="mx-auto max-w-6xl">
+      @if (fromCart()) {
+        <a
+          routerLink="/cart"
+          class="mb-6 inline-flex items-center gap-2 text-sm font-semibold text-slate-600 transition hover:text-slate-900"
+        >
+          <span aria-hidden="true">&larr;</span>
+          Back to cart
+        </a>
+      } @else if (fromHome()) {
+        <a
+          routerLink="/"
+          class="mb-6 inline-flex items-center gap-2 text-sm font-semibold text-slate-600 transition hover:text-slate-900"
+        >
+          <span aria-hidden="true">&larr;</span>
+          Back to home
+        </a>
+      } @else {
+        <a
+          routerLink="/products"
+          class="mb-6 inline-flex items-center gap-2 text-sm font-semibold text-slate-600 transition hover:text-slate-900"
+        >
+          <span aria-hidden="true">&larr;</span>
+          Back to products
+        </a>
+      }
+
+      <p class="mb-6 text-sm font-medium text-slate-500">
+        Store <span class="mx-2 text-slate-300">/</span>
+        <span class="capitalize text-slate-700">{{ product.category }}</span>
+      </p>
+
+      <article
+        class="grid overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm lg:grid-cols-2"
+      >
+        <div
+          class="flex min-h-80 items-center justify-center bg-gradient-to-br from-slate-100 to-slate-50 p-8 sm:min-h-[32rem] sm:p-12"
+        >
+          <img
+            [src]="product.thumbnail"
+            [alt]="product.title"
+            class="max-h-[28rem] w-full object-contain transition duration-500 hover:scale-105"
+          />
+        </div>
+
+        <div class="flex flex-col justify-center p-6 sm:p-10 lg:p-12">
+          <span
+            class="w-fit rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-indigo-700"
+          >
+            {{ product.category }}
+          </span>
+
+          <h1
+            class="mt-5 text-3xl font-bold leading-tight tracking-tight text-slate-900 sm:text-4xl"
+          >
+            {{ product.title }}
+          </h1>
+
+          <div class="mt-5 flex items-center gap-3">
+            <p class="text-3xl font-bold text-slate-900">${{ product.price }}</p>
+          </div>
+
+          <div class="my-7 h-px bg-slate-200"></div>
+
+          <h2 class="text-sm font-semibold uppercase tracking-wider text-slate-500">
+            Product description
+          </h2>
+          <p class="mt-3 text-base leading-7 text-slate-600">
+            {{ product.description }}
+          </p>
+
+          <div class="mt-8 grid grid-cols-2 gap-3">
+            <div class="rounded-xl bg-slate-50 p-4">
+              <p class="text-xs font-medium uppercase tracking-wide text-slate-500">Category</p>
+              <p class="mt-1 font-semibold capitalize text-slate-900">{{ product.category }}</p>
+            </div>
+            <div class="rounded-xl bg-slate-50 p-4">
+              <p class="text-xs font-medium uppercase tracking-wide text-slate-500">Product ID</p>
+              <p class="mt-1 font-semibold text-slate-900">#{{ product.ProductId }}</p>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            (click)="addToCart(product.ProductId)"
+            class="mt-6 w-full rounded-full bg-slate-800 px-5 py-3 text-sm font-semibold text-white transition hover:bg-slate-700 focus:outline-none focus:ring-2 focus:ring-slate-400 focus:ring-offset-2"
+          >
+            Add to cart
+          </button>
+        </div>
+      </article>
+    </div>
+  </main>
+}

@@ -1,0 +1,115 @@
+<div class="mx-auto mb-6 mt-5 w-full max-w-4xl px-4">
+  <app-search-component
+    (searchEvent)="searchText.set($event)"
+    [inputClass]="'w-full rounded-xl border border-slate-300 bg-slate-100 px-5 py-4 text-base text-slate-900 placeholder:text-slate-500 outline-none transition focus:border-slate-500 focus:bg-white focus:ring-2 focus:ring-slate-200'"
+  />
+</div>
+
+<div
+  class="mb-6 flex snap-x snap-proximity flex-nowrap gap-2 overflow-x-auto overscroll-x-contain scroll-smooth pb-2 touch-pan-x sm:flex-wrap sm:gap-3 sm:overflow-visible sm:pb-0 mt-5 ml-5 mr-5"
+>
+  <button
+    type="button"
+    (click)="selectedCategory.set('all')"
+    class="min-h-11 shrink-0 snap-start rounded-full border px-4 py-2 text-sm font-semibold shadow-sm transition hover:shadow-md focus:outline-none focus:ring-2 focus:ring-slate-400 focus:ring-offset-2 sm:px-5"
+    [class.border-slate-800]="selectedCategory() === 'all'"
+    [class.bg-slate-800]="selectedCategory() === 'all'"
+    [class.text-white]="selectedCategory() === 'all'"
+    [class.border-slate-200]="selectedCategory() !== 'all'"
+    [class.bg-white]="selectedCategory() !== 'all'"
+    [class.text-slate-600]="selectedCategory() !== 'all'"
+  >
+    All
+  </button>
+  @for (cate of category(); track cate) {
+    <button
+      type="button"
+      (click)="selectedCategory.set(cate)"
+      class="min-h-11 shrink-0 snap-start rounded-full border px-4 py-2 text-sm font-medium capitalize shadow-sm transition hover:shadow-md focus:outline-none focus:ring-2 focus:ring-slate-400 focus:ring-offset-2 sm:px-5"
+      [class.border-slate-800]="selectedCategory() === cate"
+      [class.bg-slate-800]="selectedCategory() === cate"
+      [class.text-white]="selectedCategory() === cate"
+      [class.border-slate-200]="selectedCategory() !== cate"
+      [class.bg-white]="selectedCategory() !== cate"
+      [class.text-slate-600]="selectedCategory() !== cate"
+    >
+      {{ cate }}
+    </button>
+  }
+</div>
+
+@if (filteredProducts().length === 0) {
+  <section
+    role="status"
+    class="mx-auto my-12 flex min-h-72 w-full max-w-2xl flex-col items-center justify-center rounded-3xl border border-slate-200 bg-gradient-to-br from-white via-slate-50 to-slate-100 px-6 py-12 text-center shadow-sm sm:my-16 sm:px-12"
+  >
+    <span
+      class="mb-6 flex size-16 items-center justify-center rounded-2xl bg-slate-900 text-white shadow-lg shadow-slate-900/15"
+      aria-hidden="true"
+    >
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        class="size-8"
+      >
+        <circle cx="10.8" cy="10.8" r="6.8" />
+        <path stroke-linecap="round" d="m16 16 4 4" />
+      </svg>
+    </span>
+    <h2 class="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">No products found</h2>
+    <p class="mt-3 max-w-md text-sm leading-6 text-slate-600 sm:text-base">
+      Try a different search or category to find what you’re looking for.
+    </p>
+  </section>
+} @else {
+  <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 xl:grid-cols-3">
+    @for (product of filteredProducts(); track product.ProductId) {
+      <article
+        class="group overflow-hidden rounded-2xl border border-slate-200 bg-white p-3 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-xl sm:p-4"
+      >
+        <a [routerLink]="['/products', product.ProductId]" [queryParams]="{ from: 'products' }">
+          <div
+            class="relative flex aspect-square items-center justify-center overflow-hidden rounded-xl bg-slate-100 p-4 sm:p-6"
+          >
+            <span
+              class="absolute left-3 top-3 rounded-full bg-white px-3 py-1 text-xs font-medium capitalize text-slate-600 shadow-sm"
+            >
+              {{ product.category }}
+            </span>
+            <img
+              [src]="product.thumbnail"
+              [alt]="product.title"
+              class="h-full w-full object-contain transition duration-300 group-hover:scale-105"
+            />
+          </div>
+
+          <div class="px-1 pb-1 pt-4">
+            <!-- <p class="text-sm capitalize text-slate-500">{{ product.category }}</p> -->
+            <h3 class="mt-1 min-h-12 break-words text-base font-semibold text-slate-900 sm:text-lg">
+              {{ product.title }}
+            </h3>
+            <p class="mt-2 line-clamp-2 min-h-10 text-sm text-slate-500">
+              {{ product.description }}
+            </p>
+
+            <div class="mt-4">
+              <p class="text-lg font-semibold text-slate-900">
+                {{ product.price | currency: 'USD' }}
+              </p>
+            </div>
+          </div>
+        </a>
+        <button
+          type="button"
+          (click)="addToCart(product.ProductId)"
+          class="mt-4 w-full rounded-full bg-slate-800 px-4 py-3 text-sm font-semibold text-white transition hover:bg-slate-700 focus:outline-none focus:ring-2 focus:ring-slate-400 focus:ring-offset-2"
+        >
+          Add to cart
+        </button>
+      </article>
+    }
+  </div>
+}

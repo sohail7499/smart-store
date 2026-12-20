@@ -1,0 +1,6 @@
+<input
+  type="text"
+  placeholder="search product..."
+  (input)="inputValue.set($any($event.target).value); sendData()"
+  [className]="inputClass"
+/>
